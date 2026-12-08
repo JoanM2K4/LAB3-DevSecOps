@@ -10,7 +10,7 @@ seguridad automatizada al repositorio completo.
 - Ruta elegida: **A** (el sistema corre en Linux porque es PHP).
 - Componente desplegable: consulta de catálogo de COVE, reescrito como servicio
   PHP CLI independiente, con datos **ficticios**.
-- Estudiante: Joan Soto (2-754-176), grupo 6GS141. Trabajo **individual**.
+- Estudiante: Joan Soto, grupo 6GS141. Trabajo **individual**.
 
 ## Stack
 

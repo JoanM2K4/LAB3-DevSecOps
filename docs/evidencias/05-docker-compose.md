@@ -1,7 +1,7 @@
 # Evidencia 05 — Dockerfile endurecido y Docker Compose (T02)
 
 - Fecha de ejecución: 2026-12-08
-- Autor: Joan Soto (2-754-176), grupo 6GS141
+- Autor: Joan Soto, grupo 6GS141
 - Docker Desktop encendido y Podman instalado (rootless). Se ejecutó con Docker.
 - Alcance: `servicio/Dockerfile` y `servicio/docker-compose.yml`.
 

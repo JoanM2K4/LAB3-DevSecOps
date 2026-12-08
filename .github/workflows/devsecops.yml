@@ -1,0 +1,126 @@
+# Pipeline DevSecOps del componente de catalogo (LAB-TE2-03).
+# Fase T03: acciones por tag; T08 las fija por SHA de 40 caracteres.
+name: devsecops
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  controles-de-codigo:
+    name: Controles de codigo (gitleaks, Semgrep, Trivy fs)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (historial completo para gitleaks)
+        uses: actions/checkout@v4 # T08: fijar por SHA
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks (secretos en codigo e historial)
+        uses: gitleaks/gitleaks-action@v2 # T08: fijar por SHA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Semgrep (SAST OWASP Top Ten)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install semgrep
+          semgrep scan --config p/owasp-top-ten --error --metrics=off
+
+      - name: Trivy fs (vulnerabilidades y mala configuracion)
+        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+
+      # reactivar en T04, cuando existan policy/ y k8s/.
+      # Falla a proposito mientras falten esos directorios, por eso queda comentado.
+      # - name: Conftest (policy/docker sobre el Dockerfile)
+      #   run: |
+      #     docker run --rm -v "$PWD:/project" -w /project \
+      #       openpolicyagent/conftest:latest test servicio/Dockerfile --policy policy/docker
+      # - name: Conftest (policy/k8s sobre los manifiestos)
+      #   run: |
+      #     docker run --rm -v "$PWD:/project" -w /project \
+      #       openpolicyagent/conftest:latest test k8s/ --policy policy/k8s
+
+  imagen:
+    name: Imagen (build, Trivy image, humo, SBOM)
+    needs: controles-de-codigo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4 # T08: fijar por SHA
+
+      - name: Construir imagen (docker build)
+        run: docker build -t sistema-api:ci ./servicio
+
+      # Hallazgo inicial esperado: la base php:8.3-cli-bookworm trae CVEs
+      # HIGH/CRITICAL con parche. Bloquea a proposito: es la evidencia 10 (rojo).
+      # Se corrige en el Dockerfile y la corrida siguiente es la evidencia 11 (verde).
+      - name: Trivy image (HIGH/CRITICAL con parche)
+        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        with:
+          scan-type: image
+          image-ref: sistema-api:ci
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: "1"
+
+      - name: Prueba de humo (health 200, resumen 401 sin clave y 200 con clave)
+        env:
+          API_KEY_CI: ${{ secrets.API_KEY_CI }}
+        run: |
+          set -euo pipefail
+          if [ -z "${API_KEY_CI:-}" ]; then
+            echo "Falta el secret API_KEY_CI"; exit 1
+          fi
+          docker run -d --name api-ci -p 8000:8000 -e API_KEY="$API_KEY_CI" sistema-api:ci
+          trap 'docker rm -f api-ci >/dev/null 2>&1 || true' EXIT
+          listo=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; then listo=1; break; fi
+            sleep 2
+          done
+          if [ "$listo" -ne 1 ]; then
+            echo "El servicio no respondio /health"; docker logs api-ci; exit 1
+          fi
+          health=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/health)
+          sin_clave=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/resumen)
+          con_clave=$(curl -s -o /dev/null -w '%{http_code}' -H "X-API-Key: $API_KEY_CI" http://127.0.0.1:8000/api/resumen)
+          echo "health=$health / sin_clave=$sin_clave / con_clave=$con_clave"
+          test "$health" = "200"
+          test "$sin_clave" = "401"
+          test "$con_clave" = "200"
+
+      - name: SBOM CycloneDX (imagen)
+        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        with:
+          scan-type: image
+          image-ref: sistema-api:ci
+          format: cyclonedx
+          output: sbom.cdx.json
+
+      - name: Subir artifact SBOM
+        uses: actions/upload-artifact@v4 # T08: fijar por SHA
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+
+      - name: Limpieza del contenedor de humo
+        if: always()
+        run: docker rm -f api-ci >/dev/null 2>&1 || true

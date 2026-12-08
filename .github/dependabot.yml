@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Acciones de GitHub usadas en el pipeline.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Imagen base del servicio (servicio/Dockerfile).
+  - package-ecosystem: "docker"
+    directory: "/servicio"
+    schedule:
+      interval: "weekly"
+
+# No se declara "composer": el servicio no tiene composer.json ni dependencias
+# de terceros; solo usa la imagen base de PHP. Un ecosistema composer aqui
+# nunca actualizaria nada.

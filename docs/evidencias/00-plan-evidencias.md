@@ -4,7 +4,7 @@ Orden, contenido y forma de las 33 capturas del laboratorio. Sirve para tomar
 cada evidencia **en el momento en que se produce**: varias no se pueden repetir
 después.
 
-Estudiante: Joan Soto (2-754-176) · grupo 6GS141 · trabajo individual.
+Estudiante: Joan Soto · trabajo individual.
 
 ---
 

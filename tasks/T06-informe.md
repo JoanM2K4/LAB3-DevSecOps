@@ -10,7 +10,7 @@ docs/informe.md          (borrador; Joan lo pasa a PDF)
 
 ## Estructura (6–10 páginas)
 
-1. **Portada** — UTP, Tópicos Especiales 2, LAB-TE2-03, Joan Soto, 2-754-176,
+1. **Portada** — UTP, Tópicos Especiales 2, LAB-TE2-03, Joan Soto,
    6GS141, facilitador Ing. Jorge A. Marín.
 2. **Diagnóstico e inventario** (§1): tabla de componentes, tabla de secretos,
    ruta A y su justificación.

@@ -1,7 +1,7 @@
 # Evidencia 02 — Estructura del repo y servicio PHP (T01)
 
 - Fecha de ejecución: 2026-12-07
-- Autor: Joan Soto (2-754-176), grupo 6GS141
+- Autor: Joan Soto, grupo 6GS141
 - Componente: consulta de catálogo de COVE reescrita como servicio PHP CLI
   independiente, con datos ficticios.
 
