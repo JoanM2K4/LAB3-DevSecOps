@@ -16,7 +16,7 @@ seguridad automatizada al repositorio completo.
 
 | Capa | Tecnología |
 | --- | --- |
-| Servicio | PHP 8.4 CLI, servidor embebido `php -S` |
+| Servicio | PHP 8.3 CLI (`C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe` — ZTS, no está en PATH), servidor embebido `php -S` |
 | Datos | SQLite (`seed/sistema.db`), solo productos ficticios |
 | Contenedor | Docker (ruta base) + Podman (comparación obligatoria) |
 | IaC | Docker Compose + manifiestos Kubernetes |

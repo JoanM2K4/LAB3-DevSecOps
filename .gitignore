@@ -1,0 +1,9 @@
+.env
+__pycache__/
+bin/
+obj/
+.vs/
+servicio/seed/*.db-journal
+servicio/seed/*.db-wal
+servicio/seed/*.db-shm
+*.tar

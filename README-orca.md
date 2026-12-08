@@ -36,6 +36,24 @@ kind usa **Docker** como motor: necesita Docker Desktop arriba. Podman es un mot
 independiente en su propia VM WSL; no comparten daemon ni imágenes (se pasan con
 `podman save` + `kind load image-archive`).
 
+## Problemas conocidos del entorno
+
+**Podman pierde la conexión (2026-12-07).** Síntoma: `podman machine list` dice
+*Currently running* pero `podman info` falla con `dead network` y `podman machine
+start` responde `Error: connection "podman-machine-default" not found`. Causa: el
+archivo de conexiones quedó vacío (`podman system connection list` no muestra
+filas). Arreglo, sin borrar la máquina:
+
+```bash
+podman system connection add podman-machine-default \
+  ssh://user@127.0.0.1:50434/run/user/1000/podman/podman.sock \
+  --identity "C:/Users/jjsot/.local/share/containers/podman/machine/machine" --default
+podman machine start
+```
+
+Verificar con `podman info --format 'rootless={{.Host.Security.Rootless}}'` →
+`rootless=true`, y `podman run --rm docker.io/library/hello-world`.
+
 ## Un solo worker, secuencial
 
 El laboratorio está acoplado por archivos (el Dockerfile, el Compose y las
