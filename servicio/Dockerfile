@@ -1,6 +1,6 @@
 # Imagen del servicio de consulta de catalogo (COVE, datos ficticios).
-# El digest de la base se fija en T08; aqui se usa el tag.
-FROM php:8.3-cli-bookworm
+# Base fijada por digest (Paso 8): el tag puede moverse, el sha256 no.
+FROM php:8.3-cli-bookworm@sha256:ab657f49471efd8ec265ce14ee20a855e19aee3f3ed3c55910528dab9fa3ffd8
 
 # Sin bytecode en cache y sin bufferizar la salida: los logs deben salir a stdout.
 ENV PHP_OPCACHE_ENABLE=0 \
