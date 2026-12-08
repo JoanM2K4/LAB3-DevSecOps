@@ -1,6 +1,6 @@
 # Imagen del servicio de consulta de catalogo (COVE, datos ficticios).
 # El digest de la base se fija en T08; aqui se usa el tag.
-FROM php:8.3-cli-bookworm
+FROM php:8.6-cli-bookworm
 
 # Sin bytecode en cache y sin bufferizar la salida: los logs deben salir a stdout.
 ENV PHP_OPCACHE_ENABLE=0 \
