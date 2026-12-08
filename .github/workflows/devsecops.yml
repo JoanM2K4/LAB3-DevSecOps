@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
 
       - name: gitleaks (secretos en codigo e historial)
-        uses: gitleaks/gitleaks-action@v2 # T08: fijar por SHA
+        uses: gitleaks/gitleaks-action@v3 # T08: fijar por SHA
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
