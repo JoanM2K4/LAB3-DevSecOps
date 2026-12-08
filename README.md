@@ -4,8 +4,6 @@ Laboratorio de Tópicos Especiales 2 (UTP). Se extrae **un módulo** de la tiend
 COVE (consulta de catálogo de solo lectura) y se convierte en un servicio PHP
 desplegable, alimentado con **datos ficticios**. No se migra WordPress completo.
 
-- Estudiante: Joan Soto (2-754-176), grupo 6GS141. Trabajo individual.
-
 ## Estructura
 
 ```
