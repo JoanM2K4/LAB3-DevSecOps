@@ -1,5 +1,5 @@
 # Pipeline DevSecOps del componente de catalogo (LAB-TE2-03).
-# Fase T03: acciones por tag; T08 las fija por SHA de 40 caracteres.
+# Acciones fijadas por SHA de 40 caracteres (Paso 8: una etiqueta se puede mover).
 name: devsecops
 
 on:
@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (historial completo para gitleaks)
-        uses: actions/checkout@v4 # T08: fijar por SHA
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: gitleaks (secretos en codigo e historial)
-        uses: gitleaks/gitleaks-action@v2 # T08: fijar por SHA
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -34,7 +34,7 @@ jobs:
           semgrep scan --config p/owasp-top-ten --error --metrics=off
 
       - name: Trivy fs (vulnerabilidades y mala configuracion)
-        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           scan-type: fs
           scan-ref: .
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4 # T08: fijar por SHA
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Construir imagen (docker build)
         run: docker build -t sistema-api:ci ./servicio
@@ -70,7 +70,7 @@ jobs:
       # HIGH/CRITICAL con parche. Bloquea a proposito: es la evidencia 10 (rojo).
       # Se corrige en el Dockerfile y la corrida siguiente es la evidencia 11 (verde).
       - name: Trivy image (HIGH/CRITICAL con parche)
-        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           scan-type: image
           image-ref: sistema-api:ci
@@ -107,7 +107,7 @@ jobs:
           test "$con_clave" = "200"
 
       - name: SBOM CycloneDX (imagen)
-        uses: aquasecurity/trivy-action@0.35.0 # T08: fijar por SHA
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           scan-type: image
           image-ref: sistema-api:ci
@@ -115,7 +115,7 @@ jobs:
           output: sbom.cdx.json
 
       - name: Subir artifact SBOM
-        uses: actions/upload-artifact@v4 # T08: fijar por SHA
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sbom
           path: sbom.cdx.json
