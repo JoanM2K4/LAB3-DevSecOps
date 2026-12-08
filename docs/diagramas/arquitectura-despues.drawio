@@ -1,0 +1,102 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="draw.io" version="24.7.17">
+  <diagram id="despues" name="Despues">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="dev" value="Desarrollador&#xa;(repo local)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="github" value="GitHub (repo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gha" value="GitHub Actions" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="360" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="job1" value="Job 1: controles-de-codigo&#xa;gitleaks / Semgrep / Trivy fs / Conftest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="gha">
+          <mxGeometry x="40" y="50" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="job2" value="Job 2: imagen&#xa;build / Trivy image / humo / SBOM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="gha">
+          <mxGeometry x="40" y="150" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ejobs" value="needs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="gha" source="job1" target="job2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="image" value="Imagen Docker&#xa;sistema-api:1.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="80" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="kind" value="Cluster kind (devsecops)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="1120" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="secret" value="Secret K8s&#xa;api-secreto (API_KEY)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="40" y="60" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="deploy" value="Deployment sistema-api&#xa;(2 replicas)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="320" y="60" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pod1" value="Pod 1&#xa;PHP 8.3 main.php&#xa;UID 10001" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="320" y="200" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pod2" value="Pod 2&#xa;PHP 8.3 main.php&#xa;UID 10001" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="520" y="200" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc" value="Service NodePort&#xa;sistema-api :30080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="760" y="200" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="SQLite seed&#xa;/data/sistema.db (RO)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="kind">
+          <mxGeometry x="760" y="60" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="browser" value="Navegador / curl&#xa;localhost:8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="secretsmap" value="Secretos por entorno&#xa;Local: .env (ignorado)&#xa;CI: GitHub Secrets (API_KEY_CI)&#xa;Cluster: Secret K8s (api-secreto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="760" width="400" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="git push" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dev" target="github">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="dispara" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="github" target="gha">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="build" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gha" target="image">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="kind load" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="image" target="kind">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="320"/>
+              <mxPoint x="600" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s5" value="env API_KEY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="secret" target="deploy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="lee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db" target="deploy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s7" value="administra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="deploy" target="pod1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s8" value="administra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="deploy" target="pod2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s9" value="balancea" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="svc" target="pod2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s10" value="HTTP :8080 -> :30080" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="browser" target="svc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
