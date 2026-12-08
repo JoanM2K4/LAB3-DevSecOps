@@ -56,9 +56,9 @@ Todo lo demás se puede repetir. Estas cuatro, no. Tomarlas en el momento.
 | 07 | 3 | `podman info` con **rootless: true** | `podman info \| grep -i rootless` |
 | 08 | 3 | Imagen con Podman + contenedor en 8001 | `podman build -t sistema-api:podman-1.0 servicio`; `podman run -d --name api-podman -p 8001:8000 -e API_KEY=clavefalsa sistema-api:podman-1.0`; `podman ps` |
 | 09 | 3 | `podman logs` + `podman inspect` | `podman logs api-podman`; `podman inspect api-podman \| head -40` |
-| 10 | 4 | **Rojo**: gitleaks fallando con el token falso | Rama `prueba-secreto`; `echo "github_token = ghp_$(openssl rand -hex 18)" > prueba.txt`; commit, push, PR; pestaña Checks, expandir el job |
-| 11 | 4 | **Rojo**: Semgrep o Trivy con hallazgos reales del repo | Primera corrida en `main`; expandir el log hasta la línea del hallazgo |
-| 12 | 4 | **Verde**: los dos jobs y el artefacto | Actions → run más reciente → Summary |
+| 10 | 4 | **Rojo**: primer run de `main` con hallazgos reales del repo | Actions → el primer run; expandir el job y llegar a la línea del hallazgo (Semgrep o Trivy) |
+| 11 | 4 | **Verde**: los dos jobs aprobados y el artefacto sbom | Actions → run más reciente → Summary, con el artifact `sbom` |
+| 12 | 5 | **Rojo provocado**: gitleaks detecta el token falso | Rama `prueba-secreto`; `echo "github_token = ghp_$(openssl rand -hex 18)" > prueba.txt`; commit, push, PR; expandir el job de gitleaks; **cerrar el PR sin fusionar** |
 | 13 | 5 | GitHub Secrets con `API_KEY_CI` (valor oculto) | Settings → Secrets and variables → Actions |
 | 14 | 5 | Tabla de rotación (4 filas) | La tabla del informe |
 | 15 | 6 | `sbom.cdx.json` descargado + conteo de componentes | Actions → run verde → Artifacts → sbom → `python -c "import json;print(len(json.load(open('sbom.cdx.json'))['components']))"` |
@@ -67,6 +67,29 @@ Todo lo demás se puede repetir. Estas cuatro, no. Tomarlas en el momento.
 | 18 | 7 | **Verde**: conftest aprueba tras restaurar | Restaurar y repetir el mismo comando |
 | 19 | 7 | **Rojo**: regla propia violada (`automountServiceAccountToken`) | Quitarla a propósito del manifiesto y correr conftest sobre `k8s/` |
 | 20 | 8 | Workflow con `uses: …@<SHA> # v4.x.y` y FROM con `@sha256:` | `git ls-remote --tags https://github.com/actions/checkout 'v4*'` y el archivo abierto |
+
+---
+
+## 3.1 Evidencias de GUI — sufijo «pt2»
+
+Cuando el mismo hecho se ve por terminal y por interfaz gráfica, la captura de la
+GUI va como **la misma numeración con sufijo `pt2`**, inmediatamente después de su
+original en el informe. No son evidencias nuevas: son la segunda vista del mismo
+punto.
+
+Con Podman Desktop 1.31.0 se ven **los dos motores en una sola app**; el botón de
+proveedor abajo a la izquierda alterna entre `Podman` y `Docker`.
+
+| Ev | pt2 | Proveedor | Qué debe verse |
+| --- | --- | --- | --- |
+| 05 | 05-pt2 | Docker | **Images**: `sistema-api:1.0`, 745 MB — y **Containers**: `servicio-api-1` Up (healthy), 8000 |
+| 06 | 06-pt2 | Docker | Pestaña **Inspect** del contenedor: `ReadonlyRootfs`, `CapDrop`, `no-new-privileges`. Opcional: el CLI ya lo prueba |
+| 07 | 07-pt2 | Podman | **Dashboard**: motor Podman RUNNING con `podman-machine-default`. El dato `rootless=true` **solo** lo prueba el CLI; la GUI no lo muestra |
+| 08 | 08-pt2 | Podman | **Images**: `localhost/sistema-api:podman-1.0`, 543 MB |
+| 09 | 09-pt2 | Podman | **Containers**: `api-podman` Up, puerto 8001 |
+
+Nota para el informe: la GUI no muestra `rootless` ni las capacidades del
+contenedor; esas dos filas de la tabla comparativa siguen apoyadas en el CLI.
 
 ---
 
@@ -97,7 +120,9 @@ Todo lo demás se puede repetir. Estas cuatro, no. Tomarlas en el momento.
 - [x] Ev 01, 03 (Paso 1) — capturadas 2026-12-07
 - [ ] Ev 02 (repo en GitHub) — falta crear el repo y el primer push
 - [x] Ev 04 (servicio local + pestaña "servidor") — capturada 2026-12-07
-- [ ] Ev 05–09 (Docker y Podman) — depende de T02
+- [x] Ev 05–08 (Docker y Podman) — capturadas 2026-12-07
+- [ ] Ev 09 (contenedor Podman en 8001) — pantalla preparada, falta confirmar
+- [ ] Ev 05–09 pt2 (GUI de Podman Desktop, ver §3.1)
 - [ ] Ev 10–12 (pipeline: rojo provocado y verde)
 - [ ] Ev 13–16 (secretos y SBOM)
 - [ ] Ev 17–19 (políticas Rego)

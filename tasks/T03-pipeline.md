@@ -29,8 +29,10 @@ comentado con una nota `# reactivar en T04`.
 
 ### `dependabot.yml`
 
-`github-actions` en `/`, `docker` y `composer` (o `pip` si no hay Composer) en
-`/servicio`, todo semanal.
+`github-actions` en `/` y `docker` en `/servicio`, ambos semanales. **No** declarar
+`composer`: no hay `composer.json` en el repo y quedaría un ecosistema que nunca
+actualiza nada (se explica en el informe: el servicio no tiene dependencias de
+terceros, solo la imagen base).
 
 ## Criterios de aceptación
 

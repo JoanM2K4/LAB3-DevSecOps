@@ -1,0 +1,33 @@
+# Imagen del servicio de consulta de catalogo (COVE, datos ficticios).
+# El digest de la base se fija en T08; aqui se usa el tag.
+FROM php:8.3-cli-bookworm
+
+# Sin bytecode en cache y sin bufferizar la salida: los logs deben salir a stdout.
+ENV PHP_OPCACHE_ENABLE=0 \
+    PHP_OUTPUT_BUFFERING=0
+
+RUN { \
+        echo 'opcache.enable=0'; \
+        echo 'opcache.enable_cli=0'; \
+        echo 'output_buffering=0'; \
+    } > /usr/local/etc/php/conf.d/zz-servicio.ini
+
+WORKDIR /app
+
+# Codigo del servicio y base SQLite ficticia (solo lectura en runtime).
+COPY app/ /app/app/
+COPY seed/sistema.db /data/sistema.db
+
+# Usuario numerico sin home: sin privilegios dentro del contenedor.
+RUN useradd --uid 10001 --no-create-home appuser \
+    && chown -R 10001 /data
+
+USER 10001
+
+EXPOSE 8000
+
+# La imagen oficial no trae curl: se consulta /health con el propio PHP.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD php -r 'exit(@file_get_contents("http://127.0.0.1:8000/health") ? 0 : 1);'
+
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "/app", "/app/app/main.php"]

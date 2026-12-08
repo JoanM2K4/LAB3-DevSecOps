@@ -14,7 +14,9 @@ servicio/docker-compose.yml
 
 ### Dockerfile
 
-- `FROM php:8.4-cli-bookworm` (el digest se fija en T08; deja el tag ahora).
+- `FROM php:8.3-cli-bookworm` (el digest se fija en T08; deja el tag ahora).
+  PHP 8.3 para que coincida con el entorno local (Laragon 8.3.33) y no aparezcan
+  diferencias de versión entre `php -S` local y el contenedor.
 - `ENV` para no dejar bytecode ni bufferizar salida.
 - `WORKDIR /app`
 - Copiar `app/` y `seed/sistema.db` a `/data/sistema.db`.
@@ -24,6 +26,9 @@ servicio/docker-compose.yml
 - `EXPOSE 8000`
 - `CMD ["php", "-S", "0.0.0.0:8000", "-t", "/app", "/app/app/main.php"]`
 - `HEALTHCHECK` que consulte `/health` (lo exige la regla propia de Rego futura).
+  La imagen oficial no trae `curl`: hazlo con `php -r` (por ejemplo
+  `php -r 'exit(@file_get_contents("http://127.0.0.1:8000/health")?0:1);'`)
+  en vez de instalar curl y agrandar la superficie de la imagen.
 - Nada de secretos, nada de `ARG` con claves.
 
 ### docker-compose.yml
