@@ -44,12 +44,12 @@ jobs:
           exit-code: "1"
           format: table
 
-      # reactivar en T04, cuando existan policy/ y k8s/.
-      # Falla a proposito mientras falten esos directorios, por eso queda comentado.
-      # - name: Conftest (policy/docker sobre el Dockerfile)
-      #   run: |
-      #     docker run --rm -v "$PWD:/project" -w /project \
-      #       openpolicyagent/conftest:latest test servicio/Dockerfile --policy policy/docker
+      - name: Conftest (policy/docker sobre el Dockerfile)
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project \
+            openpolicyagent/conftest:latest test servicio/Dockerfile --policy policy/docker
+
+      # se activa en T05 cuando existan los manifiestos
       # - name: Conftest (policy/k8s sobre los manifiestos)
       #   run: |
       #     docker run --rm -v "$PWD:/project" -w /project \
