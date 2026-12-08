@@ -14,6 +14,14 @@ RUN { \
 
 WORKDIR /app
 
+# La base bookworm arrastra CVEs HIGH/CRITICAL CON PARCHE disponible
+# (libpam 1.5.2-6+deb12u2, zlib 1.2.13, libzstd 1.5.4, linux-libc-dev 6.1.192-2).
+# Trivy bloquea el pipeline por ellas, asi que se actualizan en la construccion.
+# Corre como root a proposito: tiene que ir antes de la instruccion USER.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # Codigo del servicio y base SQLite ficticia (solo lectura en runtime).
 COPY app/ /app/app/
 COPY seed/sistema.db /data/sistema.db
