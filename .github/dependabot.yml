@@ -9,6 +9,13 @@ updates:
     # comprometida (caso CVE-2026-33634). Se esperan 7 dias antes de proponerla.
     cooldown:
       default-days: 7
+    # Solo parches y menores: los saltos de version mayor rompen la interfaz de
+    # la accion (trivy-action 0.36.0 falla) o sacan la base de PHP 8.3 fijada.
+    # Los PRs mayores revisados y descartados estan documentados en el informe.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   # Imagen base del servicio (servicio/Dockerfile).
   - package-ecosystem: "docker"
@@ -19,6 +26,13 @@ updates:
     # comprometida (caso CVE-2026-33634). Se esperan 7 dias antes de proponerla.
     cooldown:
       default-days: 7
+    # La base del laboratorio es PHP 8.3 (igual que el entorno local). Un salto
+    # a 8.6 cambia el runtime del servicio y sale del alcance del trabajo.
+    ignore:
+      - dependency-name: "php"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
 # No se declara "composer": el servicio no tiene composer.json ni dependencias
 # de terceros; solo usa la imagen base de PHP. Un ecosistema composer aqui

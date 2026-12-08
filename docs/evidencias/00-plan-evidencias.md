@@ -82,10 +82,10 @@ proveedor abajo a la izquierda alterna entre `Podman` y `Docker`.
 
 | Ev | pt2 | Proveedor | Qué debe verse |
 | --- | --- | --- | --- |
-| 05 | 05-pt2 | Docker | **Images**: `sistema-api:1.0`, 745 MB — y **Containers**: `servicio-api-1` Up (healthy), 8000 |
+| 05 | 05-pt2 | Docker | **Images**: `sistema-api:1.0`, 761 MB — y **Containers**: `servicio-api-1` Up (healthy), 8000 |
 | 06 | 06-pt2 | Docker | Pestaña **Inspect** del contenedor: `ReadonlyRootfs`, `CapDrop`, `no-new-privileges`. Opcional: el CLI ya lo prueba |
 | 07 | 07-pt2 | Podman | **Dashboard**: motor Podman RUNNING con `podman-machine-default`. El dato `rootless=true` **solo** lo prueba el CLI; la GUI no lo muestra |
-| 08 | 08-pt2 | Podman | **Images**: `localhost/sistema-api:podman-1.0`, 543 MB |
+| 08 | 08-pt2 | Podman | **Images**: `localhost/sistema-api:podman-1.0`, 554 MB |
 | 09 | 09-pt2 | Podman | **Containers**: `api-podman` Up, puerto 8001 |
 
 Nota para el informe: la GUI no muestra `rootless` ni las capacidades del

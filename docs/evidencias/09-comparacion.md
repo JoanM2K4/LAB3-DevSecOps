@@ -14,7 +14,7 @@ marca como tal.
 | Construcción | `docker compose build` | `podman build -t sistema-api:podman-1.0 servicio` |
 | Formato de imagen por defecto | Docker | **OCI** |
 | `HEALTHCHECK` del Dockerfile | Se conserva → contenedor `Up (healthy)` | **Se descarta**: `HEALTHCHECK is not supported for OCI image format and will be ignored. Must use 'docker' format` |
-| Tamaño de la imagen | 745 MB | 543 MB |
+| Tamaño de la imagen | 761 MB | 554 MB |
 | Usuario del proceso dentro del contenedor | 10001 | 10001 |
 | Motor rootless | No verificado (Docker Desktop corre su VM como root) | **`rootless=true`** (`podman info`) |
 | Almacén de imágenes | Propio | Propio — **no comparten imágenes** |
