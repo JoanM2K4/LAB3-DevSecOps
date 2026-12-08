@@ -5,12 +5,20 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Semgrep exige cooldown: una version recien publicada puede estar
+    # comprometida (caso CVE-2026-33634). Se esperan 7 dias antes de proponerla.
+    cooldown:
+      default-days: 7
 
   # Imagen base del servicio (servicio/Dockerfile).
   - package-ecosystem: "docker"
     directory: "/servicio"
     schedule:
       interval: "weekly"
+    # Semgrep exige cooldown: una version recien publicada puede estar
+    # comprometida (caso CVE-2026-33634). Se esperan 7 dias antes de proponerla.
+    cooldown:
+      default-days: 7
 
 # No se declara "composer": el servicio no tiene composer.json ni dependencias
 # de terceros; solo usa la imagen base de PHP. Un ecosistema composer aqui
