@@ -49,11 +49,10 @@ jobs:
           docker run --rm -v "$PWD:/project" -w /project \
             openpolicyagent/conftest:latest test servicio/Dockerfile --policy policy/docker
 
-      # se activa en T05 cuando existan los manifiestos
-      # - name: Conftest (policy/k8s sobre los manifiestos)
-      #   run: |
-      #     docker run --rm -v "$PWD:/project" -w /project \
-      #       openpolicyagent/conftest:latest test k8s/ --policy policy/k8s
+      - name: Conftest (policy/k8s sobre los manifiestos)
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project \
+            openpolicyagent/conftest:latest test k8s/ --policy policy/k8s
 
   imagen:
     name: Imagen (build, Trivy image, humo, SBOM)
