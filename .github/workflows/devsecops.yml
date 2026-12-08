@@ -34,7 +34,7 @@ jobs:
           semgrep scan --config p/owasp-top-ten --error --metrics=off
 
       - name: Trivy fs (vulnerabilidades y mala configuracion)
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -70,7 +70,7 @@ jobs:
       # HIGH/CRITICAL con parche. Bloquea a proposito: es la evidencia 10 (rojo).
       # Se corrige en el Dockerfile y la corrida siguiente es la evidencia 11 (verde).
       - name: Trivy image (HIGH/CRITICAL con parche)
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
         with:
           scan-type: image
           image-ref: sistema-api:ci
@@ -107,7 +107,7 @@ jobs:
           test "$con_clave" = "200"
 
       - name: SBOM CycloneDX (imagen)
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
         with:
           scan-type: image
           image-ref: sistema-api:ci
