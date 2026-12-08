@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (historial completo para gitleaks)
-        uses: actions/checkout@v4 # T08: fijar por SHA
+        uses: actions/checkout@v7 # T08: fijar por SHA
         with:
           fetch-depth: 0
 
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4 # T08: fijar por SHA
+        uses: actions/checkout@v7 # T08: fijar por SHA
 
       - name: Construir imagen (docker build)
         run: docker build -t sistema-api:ci ./servicio
