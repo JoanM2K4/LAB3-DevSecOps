@@ -10,6 +10,7 @@ RUN { \
         echo 'opcache.enable=0'; \
         echo 'opcache.enable_cli=0'; \
         echo 'output_buffering=0'; \
+        echo 'expose_php=0'; \
     } > /usr/local/etc/php/conf.d/zz-servicio.ini
 
 WORKDIR /app
