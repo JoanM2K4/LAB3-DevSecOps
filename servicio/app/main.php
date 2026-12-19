@@ -40,6 +40,15 @@ function responder(
     log_json($nivel, $mensaje, $ruta, $codigo);
 
     http_response_code($codigo);
+    // Cabeceras de seguridad (Eje 4 · OWASP ZAP): quitan la huella del
+    // servidor, prohiben que la respuesta se guarde en cache y aplican
+    // defensas basicas de navegador sobre un servicio que solo devuelve JSON.
+    header_remove('X-Powered-By');
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: no-store');
+    header('Referrer-Policy: no-referrer');
+    header('X-Frame-Options: DENY');
+    header("Content-Security-Policy: default-src 'none'");
     header('Content-Type: ' . $tipo);
     echo $cuerpo;
 }
